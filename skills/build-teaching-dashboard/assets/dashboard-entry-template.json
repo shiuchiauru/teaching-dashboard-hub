@@ -1,0 +1,13 @@
+{
+  "id": "unit-id",
+  "title": "單元名稱",
+  "subject": "科目",
+  "grade": "年級與學期",
+  "unit": "單元與課次",
+  "route": "/dashboards/unit-id",
+  "coverImage": "/dashboards/unit-id/slides/slide-01.jpg",
+  "description": "駕駛艙簡介",
+  "tags": ["科目", "年級", "平板適用", "教師／學生模式"],
+  "youtubeUrl": "",
+  "status": "draft"
+}

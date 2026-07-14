@@ -30,3 +30,12 @@
 | 發布紀錄 | `GitHub上傳紀錄.md` |
 
 首頁會自動讀取 `dashboards.json`。YouTube 教學影片在使用者提供網址後再加入；目前不使用資料庫，也不儲存學生作答資料。
+## 全域 Skill
+
+| 項目 | 位置／使用方式 |
+|---|---|
+| GitHub 版本 | `skills/build-teaching-dashboard/` |
+| Codex 全域版本 | `C:\Users\user\.codex\skills\build-teaching-dashboard` |
+| 呼叫方式 | `使用 $build-teaching-dashboard，根據我提供的教材建立並部署教學駕駛艙。` |
+
+Skill 內含教材分析、形成性評量、NotebookLM 素材、平板響應式、GitHub Pages 發布規格、規劃範本與自動驗證工具。
