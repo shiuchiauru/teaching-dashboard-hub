@@ -1,21 +1,24 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
+import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 
 type Mode = "teacher" | "student";
-type Question = { prompt: string; options: string[]; answer: number; explanation: string };
+type CognitiveLevel = "記憶" | "理解";
+type Question = { level: CognitiveLevel; prompt: string; options: string[]; answer: number; explanation: string };
 type Focus = {
   short: string; title: string; subtitle: string; concepts: string[]; examples: string;
   slides: number[]; infographic: string; vizPrompt: string;
   vizSteps: { label: string; detail: string }[]; questions: Question[]; teacherTip: string;
 };
 
+const ASSET_ROOT = "/teaching-dashboard-hub/dashboards/ep06-hometown-stories";
+
 const lessons: Focus[] = [
   {
     short: "開墾與產業", title: "先民開墾與在地產業", subtitle: "從水圳、技藝學習，看見先民如何改變家鄉。",
     concepts: ["水圳把水送進農田", "技藝可以學習與傳授", "產業發展能增加收入"],
     examples: "郭錫瑠父子興建瑠公圳；洪鴦推廣藺草編織。", slides: [1, 2, 3],
-    infographic: "/teaching-dashboard-hub/media/infographics/資訊圖表_01_先民開墾與在地產業.jpg",
+    infographic: "/teaching-dashboard-hub/dashboards/ep06-hometown-stories/infographics/資訊圖表_01_先民開墾與在地產業.jpg",
     vizPrompt: "點選三個步驟，觀察先民的行動如何帶動家鄉發展。",
     vizSteps: [
       { label: "發現需要", detail: "早期荒地缺少灌溉水源，農民難以種植稻米。" },
@@ -23,8 +26,8 @@ const lessons: Focus[] = [
       { label: "帶來改變", detail: "農田產量增加，編織品帶動苑裡與大甲的地方發展。" },
     ],
     questions: [
-      { prompt: "早期農田缺水時，郭錫瑠用什麼方法改善？", options: ["興建水圳", "搬走農田", "停止種稻", "改建博物館"], answer: 0, explanation: "水圳是灌溉用的水道，可以把水送到農田。" },
-      { prompt: "洪鴦傳授藺草編織後，為地方帶來什麼改變？", options: ["收入增加、產業發展", "水圳消失", "農田變少", "停止技藝學習"], answer: 0, explanation: "編織品受到喜愛並銷售到海外，增加婦女收入，也帶動地方發展。" },
+      { level: "記憶", prompt: "早期農田缺水時，郭錫瑠用什麼方法改善？", options: ["興建水圳", "搬走農田", "停止種稻", "改建博物館"], answer: 0, explanation: "水圳是灌溉用的水道，可以把水送到農田。" },
+      { level: "理解", prompt: "洪鴦傳授藺草編織後，為地方帶來什麼改變？", options: ["收入增加、產業發展", "水圳消失", "農田變少", "停止技藝學習"], answer: 0, explanation: "編織品受到喜愛並銷售到海外，增加婦女收入，也帶動地方發展。" },
     ],
     teacherTip: "請學生用「需要—行動—改變」三句話，分別說明瑠公圳與藺草編織。",
   },
@@ -32,7 +35,7 @@ const lessons: Focus[] = [
     short: "教育推廣", title: "先民對教育的推廣", subtitle: "一個人的學習轉變，也能成為家鄉長久的力量。",
     concepts: ["同伴激勵能改變態度", "努力學習可以累積能力", "教育能影響更多人"],
     examples: "陳維英受到同伴激勵後努力讀書，後來一生投入教育。", slides: [4, 5],
-    infographic: "/teaching-dashboard-hub/media/infographics/資訊圖表_02_先民對教育的推廣.jpg",
+    infographic: "/teaching-dashboard-hub/dashboards/ep06-hometown-stories/infographics/資訊圖表_02_先民對教育的推廣.jpg",
     vizPrompt: "依序點選陳維英的學習歷程，找出轉變的關鍵。",
     vizSteps: [
       { label: "起初", detail: "陳維英小時候並不喜歡讀書。" },
@@ -41,8 +44,8 @@ const lessons: Focus[] = [
       { label: "回饋家鄉", detail: "他一生致力教育，影響臺灣北部許多讀書人。" },
     ],
     questions: [
-      { prompt: "陳維英開始認真讀書的重要原因是什麼？", options: ["受到同伴激勵", "得到水圳", "學會編織", "參觀吊橋"], answer: 0, explanation: "他受到同伴激勵後，改變態度並發憤讀書。" },
-      { prompt: "陳維英對家鄉最重要的貢獻是哪一項？", options: ["推廣教育", "興建水圳", "販賣湯圓", "製作琉璃珠"], answer: 0, explanation: "他一生投入教育，讓許多人有學習的機會。" },
+      { level: "記憶", prompt: "陳維英開始認真讀書的重要原因是什麼？", options: ["受到同伴激勵", "得到水圳", "學會編織", "參觀吊橋"], answer: 0, explanation: "他受到同伴激勵後，改變態度並發憤讀書。" },
+      { level: "理解", prompt: "陳維英對家鄉最重要的貢獻是哪一項？", options: ["推廣教育", "興建水圳", "販賣湯圓", "製作琉璃珠"], answer: 0, explanation: "他一生投入教育，讓許多人有學習的機會。" },
     ],
     teacherTip: "請學生分享一次「被別人鼓勵後願意努力」的經驗，再連結陳維英的故事。",
   },
@@ -50,7 +53,7 @@ const lessons: Focus[] = [
     short: "傳說與自然", title: "傳說故事與大自然", subtitle: "從地形與故事認識家鄉，也學會分辨傳說與史實。",
     concepts: ["傳說常與自然環境有關", "傳說不一定是歷史事實", "故事能傳達生活道理"],
     examples: "半屏山傳說用被吃掉一半的山形，提醒人們不要貪心。", slides: [6, 7],
-    infographic: "/teaching-dashboard-hub/media/infographics/資訊圖表_03_傳說故事與大自然.jpg",
+    infographic: "/teaching-dashboard-hub/dashboards/ep06-hometown-stories/infographics/資訊圖表_03_傳說故事與大自然.jpg",
     vizPrompt: "點選線索，看看半屏山傳說同時告訴我們哪些事。",
     vizSteps: [
       { label: "自然線索", detail: "半屏山特殊的山形，成為故事想像的來源。" },
@@ -59,8 +62,8 @@ const lessons: Focus[] = [
       { label: "查證提醒", detail: "傳說可能與歷史事實不同，也可能不曾發生。" },
     ],
     questions: [
-      { prompt: "下列哪一項最符合傳說故事的特色？", options: ["可能與史實不同", "一定完全真實", "只能用文字流傳", "與家鄉無關"], answer: 0, explanation: "傳說年代久遠，可能與歷史事實不同，也可能不曾發生。" },
-      { prompt: "半屏山傳說主要提醒我們什麼？", options: ["不要貪心", "不要讀書", "不要耕種", "不要參觀博物館"], answer: 0, explanation: "善良的年輕人誠實付費，故事提醒人們不要貪心。" },
+      { level: "理解", prompt: "下列哪一項最符合傳說故事的特色？", options: ["可能與史實不同", "一定完全真實", "只能用文字流傳", "與家鄉無關"], answer: 0, explanation: "傳說年代久遠，可能與歷史事實不同，也可能不曾發生。" },
+      { level: "記憶", prompt: "半屏山傳說主要提醒我們什麼？", options: ["不要貪心", "不要讀書", "不要耕種", "不要參觀博物館"], answer: 0, explanation: "善良的年輕人誠實付費，故事提醒人們不要貪心。" },
     ],
     teacherTip: "在黑板畫兩欄：「故事告訴我」與「還需要查證」，練習媒體與史料判讀。",
   },
@@ -68,7 +71,7 @@ const lessons: Focus[] = [
     short: "傳說與祭儀", title: "傳說與祭典和生活", subtitle: "傳說不只解釋由來，也保存族群與自然相處的智慧。",
     concepts: ["傳說能說明祭典由來", "月亮圓缺可作為生活依據", "感恩自然是重要提醒"],
     examples: "布農族射日傳說連結月亮圓缺、耕種與祭祀。", slides: [8, 9],
-    infographic: "/teaching-dashboard-hub/media/infographics/資訊圖表_04_傳說與祭典和生活.jpg",
+    infographic: "/teaching-dashboard-hub/dashboards/ep06-hometown-stories/infographics/資訊圖表_04_傳說與祭典和生活.jpg",
     vizPrompt: "依序點選故事轉折，理解傳說如何連結族人的生活。",
     vizSteps: [
       { label: "兩個太陽", detail: "傳說中天空有兩個太陽輪流出現，沒有日夜之分。" },
@@ -77,8 +80,8 @@ const lessons: Focus[] = [
       { label: "生活依據", detail: "受傷的太陽成為月亮，族人依月亮圓缺安排耕種與祭祀。" },
     ],
     questions: [
-      { prompt: "射日傳說中，布農族人用什麼作為耕種與祭祀的依據？", options: ["月亮圓缺", "湯圓數量", "水圳長度", "博物館樓層"], answer: 0, explanation: "族人從此將月亮圓缺作為耕種與舉行祭祀的依據。" },
-      { prompt: "射日傳說提醒人們對自然抱持什麼態度？", options: ["感恩", "貪心", "忽視", "浪費"], answer: 0, explanation: "故事提醒人們生活依靠自然，因此要懂得感恩。" },
+      { level: "記憶", prompt: "射日傳說中，布農族人用什麼作為耕種與祭祀的依據？", options: ["月亮圓缺", "湯圓數量", "水圳長度", "博物館樓層"], answer: 0, explanation: "族人從此將月亮圓缺作為耕種與舉行祭祀的依據。" },
+      { level: "理解", prompt: "射日傳說提醒人們對自然抱持什麼態度？", options: ["感恩", "貪心", "忽視", "浪費"], answer: 0, explanation: "故事提醒人們生活依靠自然，因此要懂得感恩。" },
     ],
     teacherTip: "把焦點放在「依靠自然、表達感謝」及月亮圓缺與生活的關係。",
   },
@@ -86,7 +89,7 @@ const lessons: Focus[] = [
     short: "工藝傳承", title: "傳統工藝創新傳承", subtitle: "讓老技藝走進課程、建築與博物館，延續家鄉文化。",
     concepts: ["工藝承載文化意義", "課程能傳授技術", "現代設計能讓文化被看見"],
     examples: "排灣族琉璃珠課程與山川琉璃吊橋，讓傳統文化有新生命。", slides: [10, 11],
-    infographic: "/teaching-dashboard-hub/media/infographics/資訊圖表_05_傳統工藝創新傳承.jpg",
+    infographic: "/teaching-dashboard-hub/dashboards/ep06-hometown-stories/infographics/資訊圖表_05_傳統工藝創新傳承.jpg",
     vizPrompt: "點選文化傳承循環，思考傳統工藝如何延續下去。",
     vizSteps: [
       { label: "理解意義", detail: "琉璃珠有不同名字與意義，也可作為傳家寶、聘禮與飾品。" },
@@ -95,8 +98,8 @@ const lessons: Focus[] = [
       { label: "分享故事", detail: "建築、展覽與博物館讓更多人認識家鄉文化。" },
     ],
     questions: [
-      { prompt: "下列哪一種做法有助於傳承琉璃珠文化？", options: ["開設技藝課程", "停止介紹故事", "不讓人參觀", "丟棄傳統工藝"], answer: 0, explanation: "技藝課程能讓更多人接觸文化，並傳承重要的製作技術。" },
-      { prompt: "山川琉璃吊橋如何讓傳統文化有新生命？", options: ["把琉璃珠運用在建築", "把月亮變成太陽", "興建水圳", "販賣藺草"], answer: 0, explanation: "吊橋以琉璃珠裝飾並介紹傳說，讓遊客認識排灣族文化。" },
+      { level: "理解", prompt: "下列哪一種做法有助於傳承琉璃珠文化？", options: ["開設技藝課程", "停止介紹故事", "不讓人參觀", "丟棄傳統工藝"], answer: 0, explanation: "技藝課程能讓更多人接觸文化，並傳承重要的製作技術。" },
+      { level: "理解", prompt: "山川琉璃吊橋如何讓傳統文化有新生命？", options: ["把琉璃珠運用在建築", "把月亮變成太陽", "興建水圳", "販賣藺草"], answer: 0, explanation: "吊橋以琉璃珠裝飾並介紹傳說，讓遊客認識排灣族文化。" },
     ],
     teacherTip: "請學生找出生活中「傳統元素的新用法」，並說明它如何幫助文化傳承。",
   },
@@ -109,21 +112,6 @@ const colors = [
 ];
 
 const formatTime = (total: number) => `${Math.floor(total / 60).toString().padStart(2, "0")}:${(total % 60).toString().padStart(2, "0")}`;
-function youtubeId(value: string) {
-  if (!value.trim()) return "";
-  try {
-    const url = new URL(value.trim());
-    if (url.hostname === "youtu.be") return url.pathname.slice(1).split("/")[0];
-    if (url.hostname.includes("youtube.com")) {
-      if (url.searchParams.get("v")) return url.searchParams.get("v") ?? "";
-      const parts = url.pathname.split("/").filter(Boolean);
-      const marker = parts.findIndex((part) => part === "embed" || part === "shorts");
-      return marker >= 0 ? parts[marker + 1] ?? "" : "";
-    }
-  } catch { return ""; }
-  return "";
-}
-
 export default function Home() {
   const [mode, setMode] = useState<Mode>("teacher");
   const [lessonIndex, setLessonIndex] = useState(0);
@@ -141,25 +129,19 @@ export default function Home() {
   const [brushColor, setBrushColor] = useState(colors[0].value);
   const [brushSize, setBrushSize] = useState(5);
   const [eraser, setEraser] = useState(false);
-  const [youtubeDraft, setYoutubeDraft] = useState("");
-  const [youtubeUrl, setYoutubeUrl] = useState("");
-  const [youtubeMessage, setYoutubeMessage] = useState("");
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const drawing = useRef(false);
   const lastPoint = useRef({ x: 0, y: 0 });
   const lesson = lessons[lessonIndex];
   const slide = lesson.slides[slideIndex] ?? lesson.slides[0];
-  const videoId = useMemo(() => youtubeId(youtubeUrl), [youtubeUrl]);
 
   useEffect(() => {
     const savedMode = localStorage.getItem("ep06-mode") as Mode | null;
     const min = Number(localStorage.getItem("ep06-seat-min"));
     const max = Number(localStorage.getItem("ep06-seat-max"));
-    const savedYoutube = localStorage.getItem("ep06-youtube") ?? "";
     if (savedMode === "teacher" || savedMode === "student") setMode(savedMode);
     if (Number.isInteger(min) && min > 0) setSeatMin(min);
     if (Number.isInteger(max) && max >= (min || 1)) setSeatMax(max);
-    setYoutubeDraft(savedYoutube); setYoutubeUrl(savedYoutube);
   }, []);
   useEffect(() => localStorage.setItem("ep06-mode", mode), [mode]);
   useEffect(() => {
@@ -204,12 +186,6 @@ export default function Home() {
     setPickedSeat(next);
   }
   function setTimer(seconds: number) { setRunning(false); setTimerTotal(seconds); setRemaining(seconds); }
-  function saveYoutube() {
-    const value = youtubeDraft.trim();
-    if (value && !youtubeId(value)) { setYoutubeMessage("請輸入有效的 YouTube 網址。"); return; }
-    setYoutubeUrl(value); localStorage.setItem("ep06-youtube", value);
-    setYoutubeMessage(value ? "網址已儲存，現在會顯示影片。" : "已清除網址，恢復暫時圖片。");
-  }
   const point = (event: ReactPointerEvent<HTMLCanvasElement>) => ({ x: event.clientX, y: event.clientY });
   function startDraw(event: ReactPointerEvent<HTMLCanvasElement>) { drawing.current = true; lastPoint.current = point(event); event.currentTarget.setPointerCapture(event.pointerId); }
   function moveDraw(event: ReactPointerEvent<HTMLCanvasElement>) {
@@ -249,7 +225,7 @@ export default function Home() {
       <div className="learning-grid">
         <section className="chalk-card slide-card">
           <div className="card-heading"><div><p className="chalk-label">NotebookLM 簡報</p><h3>手動切換投影片</h3></div><span>第 {slideIndex + 1}／{lesson.slides.length} 張</span></div>
-          <div className="slide-stage"><img key={slide} src={`/teaching-dashboard-hub/media/slides/slide-${String(slide).padStart(2, "0")}.jpg`} alt={`${lesson.title}，投影片第 ${slideIndex + 1} 張`} width={1920} height={1080} /></div>
+          <div className="slide-stage"><img key={slide} src={`${ASSET_ROOT}/slides/slide-${String(slide).padStart(2, "0")}.jpg`} alt={`${lesson.title}，投影片第 ${slideIndex + 1} 張`} width={1920} height={1080} /></div>
           <div className="slide-controls">
             <button disabled={slideIndex === 0} onClick={() => setSlideIndex((value) => value - 1)}>← 上一頁</button>
             <div className="slide-dots">{lesson.slides.map((item, index) => <button key={item} className={slideIndex === index ? "active" : ""} onClick={() => setSlideIndex(index)} aria-label={`切換到第 ${index + 1} 張`}>{index + 1}</button>)}</div>
@@ -268,7 +244,7 @@ export default function Home() {
           <div className="question-list">{lesson.questions.map((question, qIndex) => {
             const key = `${lessonIndex}-${qIndex}`; const selected = answers[key]; const answered = selected !== undefined;
             return <article className="question" key={question.prompt}>
-              <p><span>Q{qIndex + 1}</span>{question.prompt}</p>
+              <div className="question-heading"><p><span>Q{qIndex + 1}</span>{question.prompt}</p><span className="cognitive-badge">{question.level}</span></div>
               <div className="options">{question.options.map((option, oIndex) => {
                 const correct = oIndex === question.answer; const chosen = answered && selected === oIndex;
                 const style = chosen ? correct ? "correct" : "wrong" : mode === "teacher" && correct ? "teacher-answer" : "";
@@ -284,7 +260,7 @@ export default function Home() {
 
       <section className="chalk-card infographic-card">
         <div className="card-heading"><div><p className="chalk-label">資訊圖表</p><h3>{lesson.title}</h3></div><span>1920 × 1080 JPG</span></div>
-        <img src={lesson.infographic} alt={`${lesson.title}資訊圖表`} width={1920} height={1080} loading="lazy" />
+        <a className="infographic-link" href={lesson.infographic} target="_blank" rel="noreferrer" aria-label={`放大檢視${lesson.title}資訊圖表`}><img src={lesson.infographic} alt={`${lesson.title}資訊圖表`} width={1920} height={1080} loading="lazy" /></a>
       </section>
 
       <section className="resource-section">
@@ -292,13 +268,12 @@ export default function Home() {
         <div className="resource-grid">
           <article className="chalk-card video-card">
             <div className="card-heading"><div><p className="chalk-label">NotebookLM</p><h3>學生自學影片總覽</h3></div><span>本單元完整複習</span></div>
-            <video controls preload="metadata" poster="/teaching-dashboard-hub/media/slides/slide-01.jpg"><source src="/teaching-dashboard-hub/media/video/NotebookLM_學生自學影片總覽.mp4" type="video/mp4" />您的瀏覽器不支援影片播放。</video>
+            <video controls preload="metadata" poster={`${ASSET_ROOT}/slides/slide-01.jpg`}><source src={`${ASSET_ROOT}/video/NotebookLM_學生自學影片總覽.mp4`} type="video/mp4" />您的瀏覽器不支援影片播放。</video>
           </article>
           <article className="chalk-card video-card youtube-card">
-            <div className="card-heading"><div><p className="chalk-label">教學影片</p><h3>YouTube 延伸影片</h3></div><span>{videoId ? "已連結" : "等待網址"}</span></div>
-            {videoId ? <div className="youtube-frame"><iframe src={`https://www.youtube-nocookie.com/embed/${videoId}`} title="YouTube 教學影片" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen /></div> :
-              <div className="youtube-placeholder"><img src="/teaching-dashboard-hub/media/slides/slide-01.jpg" alt="YouTube 教學影片暫時封面" width={1920} height={1080} /><div><strong>教學影片尚未提供</strong><p>請稍後在教師模式貼上 YouTube 教學影片網址。</p></div></div>}
-            {mode === "teacher" && <div className="youtube-settings"><label htmlFor="youtube-url">YouTube 教學影片網址</label><div><input id="youtube-url" type="url" value={youtubeDraft} onChange={(event) => setYoutubeDraft(event.target.value)} placeholder="https://www.youtube.com/watch?v=..." /><button onClick={saveYoutube}>儲存網址</button></div><p>{youtubeMessage || "未輸入網址前只顯示暫時圖片，不會載入 YouTube 播放器。"}</p></div>}
+            <div className="card-heading"><div><p className="chalk-label">教學影片</p><h3>YouTube 延伸影片</h3></div><span>等待網址</span></div>
+            <div className="youtube-placeholder"><img src={`${ASSET_ROOT}/slides/slide-01.jpg`} alt="YouTube 教學影片暫時封面" width={1920} height={1080} /><div><strong>教學影片尚未提供</strong><p>使用者提供 YouTube 網址後，將在此嵌入影片。</p></div></div>
+            <p className="youtube-note">目前只顯示預留圖片，不會載入播放器或儲存任何資料。</p>
           </article>
         </div>
       </section>

@@ -1,4 +1,23 @@
 import Link from "next/link";
+import dashboardData from "../dashboards.json";
+
+type Dashboard = {
+  id: string;
+  title: string;
+  subject: string;
+  grade: string;
+  unit: string;
+  route: string;
+  coverImage: string;
+  description: string;
+  tags: string[];
+  youtubeUrl: string;
+  status: "published" | "draft";
+};
+
+const BASE_PATH = "/teaching-dashboard-hub";
+const dashboards = dashboardData as Dashboard[];
+const publishedDashboards = dashboards.filter((dashboard) => dashboard.status === "published");
 
 export default function HubPage() {
   return (
@@ -6,21 +25,24 @@ export default function HubPage() {
       <header className="hub-hero">
         <p className="eyebrow">TEACHING DASHBOARD HUB</p>
         <h1>教學駕駛艙總倉庫</h1>
-        <p>集中管理可投影、可互動、可評量的課堂駕駛艙。每個單元保留教材素材、互動設計與部署紀錄，未來新增作品會持續收錄在這裡。</p>
-        <span className="hub-count">目前收錄 1 個教學駕駛艙</span>
+        <p>集中管理可投影、可用平板操作、可互動與可評量的課堂駕駛艙。未來新增作品時，只要更新駕駛艙清單，首頁就會自動產生入口。</p>
+        <span className="hub-count">目前收錄 {publishedDashboards.length} 個教學駕駛艙</span>
       </header>
+
       <section className="hub-section">
         <p className="chalk-label">駕駛艙目錄</p>
         <div className="dashboard-list">
-          <Link className="dashboard-card" href="/dashboards/ep06-hometown-stories">
-            <img src="/teaching-dashboard-hub/media/slides/slide-01.jpg" alt="家鄉的故事教學駕駛艙封面" width={1920} height={1080} />
-            <h2>家鄉的故事</h2>
-            <p>國小社會 3 下，第 6 單元第 1 課。包含 NotebookLM 簡報、橫式資訊圖表、互動視覺化、形成性評量與課堂工具。</p>
-            <div className="dashboard-tags"><span>社會</span><span>三年級</span><span>黑板粉筆風</span><span>教師／學生模式</span></div>
-            <span className="open-label">開啟駕駛艙 →</span>
-          </Link>
+          {publishedDashboards.map((dashboard) => (
+            <Link className="dashboard-card" href={dashboard.route} key={dashboard.id}>
+              <img src={`${BASE_PATH}${dashboard.coverImage}`} alt={`${dashboard.title}教學駕駛艙封面`} width={1920} height={1080} />
+              <h2>{dashboard.title}</h2>
+              <p>{dashboard.grade}，{dashboard.unit}。{dashboard.description}</p>
+              <div className="dashboard-tags">{dashboard.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
+              <span className="open-label">開啟駕駛艙 →</span>
+            </Link>
+          ))}
         </div>
-        <aside className="hub-note">未來新增作品時，將沿用 <strong>dashboards／單元代號</strong> 的方式集中管理，首頁會同步增加入口。</aside>
+        <aside className="hub-note">每個單元使用獨立的 <strong>dashboards／單元代號</strong> 頁面與素材資料夾，避免不同駕駛艙互相覆蓋。</aside>
       </section>
     </main>
   );

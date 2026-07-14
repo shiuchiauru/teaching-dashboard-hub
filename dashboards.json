@@ -1,10 +1,15 @@
 [
   {
     "id": "ep06-hometown-stories",
-    "title": "家鄉故事與傳說",
+    "title": "家鄉的故事",
     "subject": "社會",
     "grade": "國小三年級下學期",
-    "route": "/dashboards/ep06-hometown-stories/",
+    "unit": "第 6 單元第 1 課",
+    "route": "/dashboards/ep06-hometown-stories",
+    "coverImage": "/dashboards/ep06-hometown-stories/slides/slide-01.jpg",
+    "description": "從先民的努力、家鄉傳說到文化傳承，包含手動簡報、互動視覺化、記憶與理解評量，以及課堂工具。",
+    "tags": ["社會", "三年級", "黑板粉筆風", "平板適用", "教師／學生模式"],
+    "youtubeUrl": "",
     "status": "published"
   }
 ]

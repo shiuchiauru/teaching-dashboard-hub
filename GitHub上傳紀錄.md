@@ -1,8 +1,11 @@
 # GitHub 上傳紀錄
 
-## 2026-07-14｜教學駕駛艙總倉庫與「家鄉故事與傳說」
+| 日期 | 標題 | GitHub Pages | GitHub Repo | 優化結果 |
+|---|---|---|---|---|
+| 2026-07-14 | 教學駕駛艙總倉庫與「家鄉的故事」 | https://shiuchiauru.github.io/teaching-dashboard-hub/ | https://github.com/shiuchiauru/teaching-dashboard-hub | 建立可擴充的總倉庫；首頁自動讀取駕駛艙清單；單元素材使用獨立路徑；形成性評量維持每個重點 1～3 題並標示記憶、理解；YouTube 改為純預留區；完成平板優先響應式與觸控優化；保留手動簡報、16：9 資訊圖表、座號抽籤、計時器與左側畫筆。 |
 
-- GitHub Pages：https://shiuchiauru.github.io/teaching-dashboard-hub/
-- 駕駛艙：https://shiuchiauru.github.io/teaching-dashboard-hub/dashboards/ep06-hometown-stories/
-- GitHub Repo：https://github.com/shiuchiauru/teaching-dashboard-hub
-- 優化結果：建立可持續擴充的總倉庫首頁與獨立駕駛艙路由；簡報改為手動翻頁，圖片統一為 1920 × 1080 的 JPG；資訊圖表使用 16：9 橫式版面；畫筆工具移至左側並獨立顯示；右側工具支援全班座號範圍、抽籤與計時器；YouTube 區域暫以預留圖呈現。
+## 駕駛艙網址
+
+| 單元 | 網址 |
+|---|---|
+| 家鄉的故事 | https://shiuchiauru.github.io/teaching-dashboard-hub/dashboards/ep06-hometown-stories/ |
